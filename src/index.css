@@ -1,0 +1,184 @@
+/* ─── Google Fonts (must precede all other rules) ──────── */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Lexend:wght@100..900&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap");
+
+@import "tailwindcss";
+
+/* ─── Tailwind Theme Tokens ────────────────────────────── */
+@theme {
+  --color-primary:               #006c4f;
+  --color-primary-container:     #06d6a0;
+  --color-primary-fixed:         #54fdc4;
+  --color-on-primary:            #ffffff;
+  --color-on-primary-container:  #00573f;
+
+  --color-secondary:             #765a00;
+  --color-secondary-container:   #fec71f;
+  --color-secondary-fixed:       #ffdf95;
+  --color-on-secondary:          #ffffff;
+  --color-on-secondary-container:#6e5400;
+
+  --color-tertiary:              #516169;
+  --color-tertiary-container:    #afbfc9;
+
+  --color-background:            #fefae0;
+  --color-surface:               #fefae0;
+  --color-surface-dim:           #dedbc2;
+  --color-surface-variant:       #e7e3ca;
+  --color-surface-container-lowest:  #ffffff;
+  --color-surface-container-low:     #f8f4db;
+  --color-surface-container:         #f2efd5;
+  --color-surface-container-high:    #ede9cf;
+  --color-surface-container-highest: #e7e3ca;
+  --color-on-surface:            #1d1c0d;
+  --color-on-surface-variant:    #3b4a43;
+  --color-inverse-surface:       #323120;
+  --color-inverse-on-surface:    #f5f1d8;
+  --color-inverse-primary:       #27e0a9;
+
+  --color-outline:               #6b7b72;
+  --color-outline-variant:       #bacac1;
+
+  --color-error:                 #ba1a1a;
+  --color-error-container:       #ffdad6;
+  --color-on-error:              #ffffff;
+
+  --color-charcoal:              #2F3E46;
+
+  /* Font Families */
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-body:     "Lexend", sans-serif;
+  --font-label:    "Lexend", sans-serif;
+}
+
+/* ─── Material Symbols ─────────────────────────────────── */
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ─── Global Base ──────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Lexend", sans-serif;
+  color: #1d1c0d;
+  background-color: #fefae0;
+  background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB6fZG8i-CmiPOh2KntBifHuePBN1QsoYlof9dIblGvPbqgC_jWkp3Fk16nEa2ijzvXC9Xk7l-AIsG96MT0Lrmx0wxs4u2Ajd1bLFb_ZHNyiIplk_lx1n1Q2X4cTaYWj8P8wTEbA0LGGsASZiBnICCebdiF_ZhfcwGwDWVJpmM_1rTKD_gzDsEeJQzJ_Z0a-jX1jVeRw52Y8AUjPDK2DgUBY3lRdaqJPWKWT_LgewVHif3abxZXLTPGwZ2QhfZfRuvxMxCP27hd6sqF");
+  background-attachment: fixed;
+  background-size: cover;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: #06d6a0;
+  color: #00573f;
+}
+
+/* ─── Neobrutalist Utility Classes ─────────────────────── */
+.neo-border   { border: 5px solid #1d1c0d; }
+.neo-border-3 { border: 3px solid #1d1c0d; }
+.neo-border-4 { border: 4px solid #1d1c0d; }
+
+.hard-shadow    { box-shadow: 6px  6px  0 0 #1d1c0d; }
+.hard-shadow-lg { box-shadow: 10px 10px 0 0 #1d1c0d; }
+
+/* ─── Sticker Rotations ─────────────────────────────────── */
+.sticker-rotate-sm  { transform: rotate(-1deg); }
+.sticker-rotate-md  { transform: rotate(2deg); }
+.sticker-rotate-lg  { transform: rotate(-3deg); }
+
+/* ─── Scroll-reveal animation ───────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── Loading screen main area ─────────────────────────── */
+.loader-main {
+  min-height: 100vh;
+  padding-top: 88px;
+  padding-bottom: 96px;
+}
+
+/* ─── Material icon filled variant ─────────────────────── */
+.icon-filled {
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* ─── Image object-position helpers ────────────────────── */
+.img-pos-center { object-position: center; }
+.img-pos-top    { object-position: top; }
+.img-pos-bottom { object-position: bottom; }
+
+/* ─── Portrait photo container (3:4 aspect ratio) ──────── */
+.aspect-portrait { aspect-ratio: 3 / 4; }
+
+/* ─── Contact section decoration icon ──────────────────── */
+.contact-deco-icon {
+  font-size: 200px;
+}
+
+/* ─── Bounce animation delays ───────────────────────────── */
+.bounce-delay-0 { animation-delay: 0s; }
+.bounce-delay-1 { animation-delay: 0.1s; }
+.bounce-delay-2 { animation-delay: 0.2s; }
+
+/* ─── Skateboard slide animation ────────────────────────── */
+/* Uses translateX (compositor-only) instead of `left` for zero-layout cost */
+.skate-slide {
+  position: absolute;
+  top: -2rem;
+  left: 0;
+  animation: skate-slide 2.5s infinite linear;
+}
+
+@keyframes skate-slide {
+  0%   { transform: translateX(-120px); }
+  100% { transform: translateX(calc(var(--rail-width, 672px) + 40px)); }
+}
+
+/* ─── Mobile menu animation ─────────────────────────────── */
+.mobile-menu {
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+.mobile-menu.open {
+  max-height: 400px;
+  opacity: 1;
+}
